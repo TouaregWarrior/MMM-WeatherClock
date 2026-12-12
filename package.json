@@ -1,9 +1,10 @@
 {
   "name": "mmm-weatherclock",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Compact digital clock and current OpenWeather conditions for MagicMirror².",
   "author": "TouaregWarrior",
   "keywords": [
+    "magicmirror",
     "clock",
     "weather",
     "openweathermap",

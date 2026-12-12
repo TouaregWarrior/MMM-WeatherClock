@@ -10,7 +10,7 @@ A compact clock and current temperature display for [MagicMirror²](https://magi
 
 Choose a 12 or 24-hour clock, optional seconds and a custom date format. The weather panel shows the current temperature in Celsius with an optional feels-like reading and bundled weather icons.
 
-The standard MagicMirror header displays the last successful weather refresh in brackets. The clock updates every second. Weather refreshes independently. Failed refreshes show “Last known” beside the date until a fresh reading arrives.
+The header displays your chosen title. The clock updates every second. Weather refreshes independently. Failed refreshes show “Last known” beside the date until a fresh reading arrives.
 
 ## Requirements
 
@@ -62,18 +62,10 @@ Full example
   position: "top_left",
   config: {
     header: "Weather Clock",
-    showUpdateTime: true,
-    location: "Doncaster",
-    locationID: "2651123",
-    appid: "YOUR_API_KEY",
-    dateFormat: "dddd, D MMMM",
-    showSeconds: true,
-    timeFormat: 24,
-    width: "100%",
-    maxWidth: "450px",
-    colorIcon: true,
-    showLocation: true,
-    showFeelsLike: false,
+    location: "Doncaster", locationID: "2651123", appid: "YOUR_API_KEY",
+    dateFormat: "dddd, D MMMM", showSeconds: true, timeFormat: 24,
+    width: "100%", maxWidth: "450px",
+    colorIcon: true, showLocation: true, showFeelsLike: false,
     updateInterval: 600000
   }
 }
@@ -84,7 +76,6 @@ Full example
 Option | Default | Purpose
 ---|---|---
 header | Weather Clock | Title above the divider. Use "" to hide it. A top-level MagicMirror header takes precedence over config.header.
-showUpdateTime | true | Append local weather refresh time in brackets. Set false for the title alone.
 location | Doncaster | Display name and lookup when ID is empty
 locationID | 2651123 | OpenWeather city ID, takes priority over name. Set to "" for name lookup
 appid | empty | Required API key
@@ -102,13 +93,9 @@ updateInterval | 600000 | Milliseconds between requests, minimum 60000
 
 Run `npm test` for a syntax check. See the [code of conduct](CODE_OF_CONDUCT.md).
 
-## Support Development
+## Support
 
-If you find this module useful, please consider buying me a coffee to support its continued development.
-
-All my MagicMirror modules are developed and maintained in my spare time. Your support is greatly appreciated.
-
-[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/touaregwarrior)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/touaregwarrior)
 
 ## License
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.2] - 2026-12-12
+
+### Removed
+
+- Removed the weather refresh timestamp and `showUpdateTime` option. The header now displays only the configured title.
+
+## [1.0.1] - 2026-12-12
+
+### Changed
+
+- The header now shows the last successful weather refresh in HH:mm:ss format.
+
 ## [1.0.0] - 2026-12-12
 
 Initial release of MMM-WeatherClock for MagicMirror².

@@ -1,6 +1,6 @@
 Module.register("MMM-WeatherClock", {
   defaults: {
-    header: "Weather Clock", showUpdateTime: true,
+    header: "Weather Clock",
     location: "Doncaster", locationID: "2651123", appid: "",
     dateFormat: "dddd, D MMMM", showSeconds: true, timeFormat: 24,
     width: "100%", maxWidth: "450px",
@@ -12,11 +12,8 @@ Module.register("MMM-WeatherClock", {
   getHeader() {
     const title = String(this.data.header ?? this.config.header).trim();
     if (!title) return "";
-    const time = this.lastSuccess && this.config.showUpdateTime
-      ? " (" + this.lastSuccess.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"}) + ")"
-      : "";
     const label = document.createElement("span");
-    label.textContent = title + time;
+    label.textContent = title;
     return label.innerHTML;
   },
   start() {
@@ -62,7 +59,6 @@ Module.register("MMM-WeatherClock", {
       if (!Number.isFinite(data.main?.temp)) throw new Error();
       if (this.request !== controller) return;
       this.weather = data;
-      this.lastSuccess = new Date();
       this.status = "";
     } catch (error) {
       this.status = this.weather ? "Last known" :
