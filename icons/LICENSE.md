@@ -1,0 +1,3 @@
+[VClouds Weather Icons](https://www.deviantart.com/vclouds/art/VClouds-Weather-Icons-179152045) © [VClouds](https://www.deviantart.com/vclouds), distributed under [Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+
+Nine PNGs copied unchanged from [MMM-OpenmapWeather](https://github.com/sathyarajv/MMM-OpenmapWeather). Credit VClouds and retain the artwork and licence links when sharing. Share adaptations under the same licence. Commercial use requires separate permission from VClouds. The module's MIT licence excludes this artwork, including its appearance in the preview.
