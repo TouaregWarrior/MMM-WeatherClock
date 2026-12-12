@@ -61,11 +61,19 @@ Full example
   module: "MMM-WeatherClock",
   position: "top_left",
   config: {
-    header: "Weather Clock", showUpdateTime: true,
-    location: "Doncaster", locationID: "2651123", appid: "YOUR_API_KEY",
-    dateFormat: "dddd, D MMMM", showSeconds: true, timeFormat: 24,
-    width: "100%", maxWidth: "450px",
-    colorIcon: true, showLocation: true, showFeelsLike: false,
+    header: "Weather Clock",
+    showUpdateTime: true,
+    location: "Doncaster",
+    locationID: "2651123",
+    appid: "YOUR_API_KEY",
+    dateFormat: "dddd, D MMMM",
+    showSeconds: true,
+    timeFormat: 24,
+    width: "100%",
+    maxWidth: "450px",
+    colorIcon: true,
+    showLocation: true,
+    showFeelsLike: false,
     updateInterval: 600000
   }
 }
