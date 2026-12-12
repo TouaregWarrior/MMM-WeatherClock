@@ -94,9 +94,13 @@ updateInterval | 600000 | Milliseconds between requests, minimum 60000
 
 Run `npm test` for a syntax check. See the [code of conduct](CODE_OF_CONDUCT.md).
 
-## Support
+## Support Development
 
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/touaregwarrior)
+If you find this module useful, please consider buying me a coffee to support its continued development.
+
+All my MagicMirror modules are developed and maintained in my spare time. Your support is greatly appreciated.
+
+[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/touaregwarrior)
 
 ## License
 
