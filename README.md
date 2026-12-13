@@ -4,7 +4,7 @@ A compact clock and current temperature display for [MagicMirror²](https://magi
 
 ## Example
 
-![Browser preview using sample Doncaster data and bundled artwork](MMM-WeatherClock.png)
+![screenshot](MMM-WeatherClock.png)
 
 ## Features
 
