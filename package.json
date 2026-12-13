@@ -2,6 +2,10 @@
   "name": "mmm-weatherclock",
   "version": "1.0.2",
   "description": "Compact digital clock and current OpenWeather conditions for MagicMirror².",
+    "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TouaregWarrior/MMM-WeatherClock.git"
+  },
   "author": "TouaregWarrior",
   "keywords": [
     "magicmirror",
