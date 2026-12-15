@@ -45,13 +45,12 @@ Use `width: "100%"` to follow your column and `maxWidth: "450px"` to cap the siz
 Add the Doncaster example to `config/config.js` and replace `YOUR_API_KEY`. Keep your other module entries. For another city, change both `location` and `locationID`, or set `locationID: ""` to look up the city by name.
 
 ```js
-modules: [
-  {
-    module: "MMM-WeatherClock",
-    position: "top_left",
-    config: { appid: "YOUR_API_KEY" }
-  }
-]
+{
+  module: "MMM-WeatherClock",
+  position: "top_left",
+  config: { appid: "YOUR_API_KEY" }
+},
+
 ```
 
 Full example
@@ -68,7 +67,7 @@ Full example
     colorIcon: true, showLocation: true, showFeelsLike: false,
     updateInterval: 600000
   }
-}
+}.
 ```
 
 ## Configuration Options
