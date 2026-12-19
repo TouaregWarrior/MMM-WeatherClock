@@ -10,7 +10,7 @@ A compact clock and current temperature display for [MagicMirror²](https://magi
 
 Choose a 12 or 24-hour clock, optional seconds and a custom date format. The weather panel shows the current temperature in Celsius with an optional feels-like reading and bundled weather icons.
 
-The header displays your chosen title. The clock updates every second. Weather refreshes independently. Failed refreshes show “Last known” beside the date until a fresh reading arrives.
+The header displays your chosen title. The clock updates every second. Weather refreshes independently. Failed refreshes show "Last known" beside the date until a fresh reading arrives.
 
 ## Requirements
 
@@ -50,7 +50,6 @@ Add the Doncaster example to `config/config.js` and replace `YOUR_API_KEY`. Keep
   position: "top_left",
   config: { appid: "YOUR_API_KEY" }
 },
-
 ```
 
 Full example
@@ -67,7 +66,7 @@ Full example
     colorIcon: true, showLocation: true, showFeelsLike: false,
     updateInterval: 600000
   }
-}.
+},
 ```
 
 ## Configuration Options
@@ -90,7 +89,7 @@ updateInterval | 600000 | Milliseconds between requests, minimum 60000
 
 ## Development
 
-Run `npm test` for a syntax check. See the [code of conduct](CODE_OF_CONDUCT.md).
+Run 'npm test' for a syntax check. See the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Support
 
