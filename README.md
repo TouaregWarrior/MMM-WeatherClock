@@ -16,24 +16,29 @@ The header displays your chosen title. The clock updates every second. Weather r
 
 MagicMirror², internet access and an [OpenWeather](https://openweathermap.org/) current weather API key. The key is visible to clients that can access your mirror. Keep your configuration private.
 
+The module uses the Current Weather API `/data/2.5/weather`, not the retired One Call 2.5 API. No One Call subscription is required for this endpoint. Moment is installed locally to preserve custom date formats and locales.
+
 ## Installation
 
-Extract MMM-WeatherClock into ~/MagicMirror/modules/. No npm install needed. Keep the bundled icons folder beside the JavaScript file. Disable the old weather and clock entries.
+Extract MMM-WeatherClock into ~/MagicMirror/modules/. Run `npm install --omit=dev` inside the module directory. Keep the bundled icons folder beside the JavaScript file. Disable the old weather and clock entries.
 
 To install from GitHub, run
 
 ```sh
 cd ~/MagicMirror/modules
 git clone https://github.com/TouaregWarrior/MMM-WeatherClock.git
+cd MMM-WeatherClock
+npm install --omit=dev
 ```
 
 ## Updating
 
-Replace the module folder for ZIP installs. For Git installs run
+Replace the module folder for ZIP installs and run `npm install --omit=dev` inside it. For Git installs run
 
 ```sh
 cd ~/MagicMirror/modules/MMM-WeatherClock
 git pull
+npm install --omit=dev
 ```
 
 Restart MagicMirror after installation or updates. For PM2 use `pm2 restart MagicMirror` if that is your process name.
@@ -87,6 +92,10 @@ showLocation | true | Display location
 showFeelsLike | false | Show apparent temperature below reading
 updateInterval | 600000 | Milliseconds between requests, minimum 60000
 
+## Notifications
+
+No public notifications are used.
+
 ## Development
 
 Run 'npm test' for a syntax check. See the [code of conduct](CODE_OF_CONDUCT.md).
@@ -97,7 +106,7 @@ If you find this module useful and would like to support its development, you ca
 
 [![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/touaregwarrior)
 
-For bug reports and suggestions, use [GitHub Issues](https://github.com/TouaregWarrior/MMM-Sunsynk/issues).
+For bug reports and suggestions, use [GitHub Issues](https://github.com/TouaregWarrior/MMM-WeatherClock/issues).
 
 ## License
 

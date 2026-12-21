@@ -7,7 +7,7 @@ Module.register("MMM-WeatherClock", {
     colorIcon: true, showLocation: true, showFeelsLike: false,
     updateInterval: 600000
   },
-  getScripts() { return ["moment.js"]; },
+  getScripts() { return [this.file("node_modules/moment/min/moment-with-locales.min.js")]; },
   getStyles() { return ["MMM-WeatherClock.css"]; },
   getHeader() {
     const title = String(this.data.header ?? this.config.header).trim();

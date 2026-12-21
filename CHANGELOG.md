@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.3] - 2026-12-21
+
+### Fixed
+
+- Corrected invalid package metadata and GitHub issues link.
+- Declared and loaded a module-owned Moment dependency.
+
+### Added
+
+- CommonJS package declaration and weekly Dependabot checks.
+
+### Changed
+
+- Documented installation of dependencies and retained Current Weather API endpoint.
+
 ## [1.0.2] - 2026-12-12
 
 ### Removed
