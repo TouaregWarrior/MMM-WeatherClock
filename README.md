@@ -76,7 +76,7 @@ Full example
   position: "top_left",
   config: {
     header: "Weather Clock",
-    latitude: 53.5228, longitude: -1.1285,
+    latitude: 53.2000, longitude: -1.1000,
     location: "Doncaster", locationID: "2651123", appid: "YOUR_API_KEY",
     dateFormat: "dddd, D MMMM", showSeconds: true, timeFormat: 24,
     width: "100%", maxWidth: "450px",
