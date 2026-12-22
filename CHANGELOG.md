@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.1.2] - 2026-12-22
+
+### Changed
+
+- Fetch current weather through the MagicMirror Node helper. Distinguish authentication, network, timeout and response errors without logging credentials.
+### Added
+
+- Automated checks for scheduled updates, late responses and suspension.
+
+
+## [1.1.1] - 2026-12-22
+
+### Fixed
+
+- Render the clock and weather panel even when Moment.js is missing. Standard dates use built-in browser support.
+
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- Optional latitude and longitude for current weather, with validation and support for existing city settings.
+- Configuration schema and offline tests for weather requests.
+
+### Changed
+
+- Standardised the MIT licence for code. VClouds artwork retains its separate licence.
+
 ## [1.0.3] - 2026-12-21
 
 ### Fixed

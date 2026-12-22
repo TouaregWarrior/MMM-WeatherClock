@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MMM-WeatherClock",
+  "type": "object",
+  "properties": {
+    "header": {
+      "description": "Title above the divider. Use \"\" to hide it. A top-level MagicMirror header takes precedence over config.header.",
+      "type": "string",
+      "default": "Weather Clock"
+    },
+    "latitude": {
+      "description": "Decimal degrees from −90 to 90. Requires longitude.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "description": "Decimal degrees from −180 to 180. Requires latitude.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null,
+      "minimum": -180,
+      "maximum": 180
+    },
+    "location": {
+      "description": "Display name and lookup when ID is empty",
+      "type": "string",
+      "default": "Doncaster"
+    },
+    "locationID": {
+      "description": "Legacy city ID used when coordinates are absent. Set to \"\" for name lookup",
+      "type": [
+        "integer",
+        "string"
+      ],
+      "default": "2651123",
+      "minimum": 1,
+      "pattern": "^[0-9]*$"
+    },
+    "appid": {
+      "description": "Required API key",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "dateFormat": {
+      "description": "Moment date format",
+      "type": "string",
+      "default": "dddd, D MMMM"
+    },
+    "showSeconds": {
+      "description": "Raised seconds",
+      "type": "boolean",
+      "default": true
+    },
+    "timeFormat": {
+      "description": "Choose 12 or 24",
+      "type": "integer",
+      "default": 24,
+      "enum": [
+        12,
+        24
+      ]
+    },
+    "maxWidth": {
+      "description": "Upper limit for the header and content. Raise this for wider displays.",
+      "type": [
+        "string",
+        "number"
+      ],
+      "default": "450px",
+      "exclusiveMinimum": 0,
+      "pattern": "^(?=[0-9.]*[1-9])([0-9]+(\\.[0-9]+)?|\\.[0-9]+)(px|%|em|rem|vw|vh|vmin|vmax|ch)?$"
+    },
+    "width": {
+      "description": "Panel width. All sizes follow this value and shrink to fit narrower columns.",
+      "type": [
+        "string",
+        "number"
+      ],
+      "default": "100%",
+      "exclusiveMinimum": 0,
+      "pattern": "^(?=[0-9.]*[1-9])([0-9]+(\\.[0-9]+)?|\\.[0-9]+)(px|%|em|rem|vw|vh|vmin|vmax|ch)?$"
+    },
+    "colorIcon": {
+      "description": "Try local icons before Unicode symbols",
+      "type": "boolean",
+      "default": true
+    },
+    "showLocation": {
+      "description": "Display location",
+      "type": "boolean",
+      "default": true
+    },
+    "showFeelsLike": {
+      "description": "Show apparent temperature below reading",
+      "type": "boolean",
+      "default": false
+    },
+    "updateInterval": {
+      "description": "Milliseconds between requests, minimum 60000",
+      "type": "integer",
+      "default": 600000,
+      "minimum": 60000
+    }
+  },
+  "required": [
+    "appid"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "latitude": {
+          "type": "null"
+        },
+        "longitude": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        }
+      }
+    }
+  ]
+}

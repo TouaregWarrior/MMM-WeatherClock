@@ -2,12 +2,18 @@ Module.register("MMM-WeatherClock", {
   defaults: {
     header: "Weather Clock",
     location: "Doncaster", locationID: "2651123", appid: "",
+    latitude: null, longitude: null,
     dateFormat: "dddd, D MMMM", showSeconds: true, timeFormat: 24,
     width: "100%", maxWidth: "450px",
     colorIcon: true, showLocation: true, showFeelsLike: false,
     updateInterval: 600000
   },
-  getScripts() { return [this.file("node_modules/moment/min/moment-with-locales.min.js")]; },
+  getScripts() {
+    // Only advanced date patterns need the optional local Moment script.
+    const remaining = String(this.config.dateFormat).replace(/\[[^\]]*\]|YYYY|YY|MMMM|MMM|MM|M|dddd|ddd|DD|D/g, "");
+    return /[a-z]/i.test(remaining)
+      ? [this.file("node_modules/moment/min/moment-with-locales.min.js")] : [];
+  },
   getStyles() { return ["MMM-WeatherClock.css"]; },
   getHeader() {
     const title = String(this.data.header ?? this.config.header).trim();
@@ -24,7 +30,7 @@ Module.register("MMM-WeatherClock", {
   suspend() {
     clearInterval(this.timer);
     clearTimeout(this.poll);
-    this.request?.abort();
+    clearTimeout(this.deadline);
     this.request = null;
   },
   resume() {
@@ -32,43 +38,85 @@ Module.register("MMM-WeatherClock", {
     this.timer = setInterval(() => this.tick(), 1000);
     if (this.config.appid) this.refresh();
   },
+  formatDate(now) {
+    const locale = String(globalThis.config?.language || "en").replaceAll("_", "-");
+    const pattern = String(this.config.dateFormat);
+    if (typeof globalThis.moment === "function") {
+      return globalThis.moment(now).locale(locale).format(pattern);
+    }
+    const label = options => {
+      try { return now.toLocaleDateString(locale, options); }
+      catch { return now.toLocaleDateString("en", options); }
+    };
+    const pad = value => String(value).padStart(2, "0");
+    const tokens = {
+      YYYY: String(now.getFullYear()), YY: pad(now.getFullYear() % 100),
+      MMMM: label({month:"long"}), MMM: label({month:"short"}),
+      MM: pad(now.getMonth()+1), M: now.getMonth()+1,
+      dddd: label({weekday:"long"}), ddd: label({weekday:"short"}),
+      DD: pad(now.getDate()), D: now.getDate()
+    };
+    const format = this.getScripts().length ? this.defaults.dateFormat : pattern;
+    return format.replace(/\[[^\]]*\]|YYYY|YY|MMMM|MMM|MM|M|dddd|ddd|DD|D/g,
+      token => token.startsWith("[") ? token.slice(1,-1) : tokens[token]);
+  },
   tick() {
     if (!this.clock) return;
-    const now = moment().locale(config.language || "en");
+    const now = new Date();
+    const pad = value => String(value).padStart(2, "0");
+    const hour = now.getHours();
+    const twelve = this.config.timeFormat === 12;
     const set = (node, value) => {
       if (node.textContent !== value) node.textContent = value;
     };
-    set(this.date, now.format(this.config.dateFormat));
-    set(this.clock, now.format(this.config.timeFormat === 12 ? "h:mm" : "HH:mm"));
-    set(this.seconds, (this.config.showSeconds ? now.format("ss") : "") +
-      (this.config.timeFormat === 12 ? now.format(" a") : ""));
+    const day = now.toDateString();
+    if (this.renderedDate !== day || !this.date.textContent) {
+      set(this.date, this.formatDate(now));
+      this.renderedDate = day;
+    }
+    set(this.clock, (twelve ? hour % 12 || 12 : pad(hour)) + ":" + pad(now.getMinutes()));
+    set(this.seconds, (this.config.showSeconds ? pad(now.getSeconds()) : "") +
+      (twelve ? (hour < 12 ? " am" : " pm") : ""));
+  },
+  weatherLocation() {
+    const {latitude, longitude, locationID, location} = this.config;
+    // Never silently fall back to a different city for a malformed pair.
+    if (latitude != null || longitude != null) {
+      if (!Number.isFinite(latitude) || Math.abs(latitude) > 90 ||
+          !Number.isFinite(longitude) || Math.abs(longitude) > 180) return null;
+      return {lat: latitude, lon: longitude};
+    }
+    return locationID ? {id: locationID} : {q: location};
   },
   async refresh() {
     const c = this.config;
-    const controller = this.request = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    try {
-      const query = new URLSearchParams({
-        ...(c.locationID ? {id:c.locationID} : {q:c.location}),
-        units:"metric", appid:c.appid
-      });
-      const response = await fetch("https://api.openweathermap.org/data/2.5/weather?" + query,
-        {signal:controller.signal});
-      if (!response.ok) throw new Error(String(response.status));
-      const data = await response.json();
-      if (!Number.isFinite(data.main?.temp)) throw new Error();
-      if (this.request !== controller) return;
-      this.weather = data;
-      this.status = "";
-    } catch (error) {
-      this.status = this.weather ? "Last known" :
-        ({"401":"Check API key","404":"Check location","429":"Rate limit"}[error.message] || "Unavailable");
-    } finally {
-      clearTimeout(timeout);
+    const where = this.weatherLocation();
+    if (!where) {
+      this.status = "Check coordinates";
+      this.updateDom(0);
+      return;
     }
-    if (this.request !== controller) return;
+    clearTimeout(this.poll);
+    clearTimeout(this.deadline);
+    const token = this.request = crypto.randomUUID ? crypto.randomUUID() :
+      this.identifier + "-" + Date.now() + "-" + Math.random();
+    this.deadline = setTimeout(() => {
+      this.socketNotificationReceived("WC_RESULT", {token, error:"Helper timeout"});
+    }, 20000);
+    this.sendSocketNotification("WC_FETCH", {token, where, key:c.appid});
+  },
+  socketNotificationReceived(name, payload) {
+    if (name !== "WC_RESULT" || !this.request || payload?.token !== this.request) return;
+    clearTimeout(this.deadline);
+    this.request = null;
+    if (payload.reading) {
+      this.weather = payload.reading;
+      this.status = "";
+    } else {
+      this.status = this.weather ? "Last known" : payload.error;
+    }
     this.updateDom(0);
-    this.poll = setTimeout(() => this.refresh(), Math.max(60000, Number(c.updateInterval) || 600000));
+    this.poll = setTimeout(() => this.refresh(), Math.max(60000, Number(this.config.updateInterval) || 600000));
   },
   getDom() {
     const c = this.config;
